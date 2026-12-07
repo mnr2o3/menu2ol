@@ -15,11 +15,24 @@ const menu = [
       {name: "Кура", items: ["Тортилья", "Соус тоннато", "Моцарелла", "Шпинат", "Курица су-вид", "Кинза", "Кукуруза"]},
       {name: "Тунец", items: ["Тортилья", "Творожный сыр", "Моцарелла", "Шпинат", "Тунец консервированный", "Вяленые томаты"]},
       {name: "Бекон", items: ["Тортилья", "Творожный сыр", "Моцарелла", "Шпинат", "Бекон", "Укроп", "Трюфельное масло"]},
-      {name: "Грибы", items: ["Тортилья", "Творожный сыр", "Моцарелла", "Шпинат", "Шампиньоны", "Лук репчатый", "Халапеньо", "Укроп", "Кинза", "Трюфельное масло"]}
+      {name: "Грибы", items: ["Тортилья", "Творожный сыр", "Моцарелла", "Шпинат", "Шампиньоны", "Лук репчатый", "Халапеньо", "Укроп", "Кинза", "Трюфельное масло"]},
+      {
+        name: "Печёный перец",
+        items: ["Тортилья", "Соус из вяленых томатов", "Сыр тертый", "Шпинат", "Печёный перец", "Кинза", "Копчёная паприка"],
+        recipe: {
+          amounts: ["1 шт.", "10 г", "20 г", "10 г", "60 г", "2 г", "1 г"],
+          note: "Копчёную паприку перемешать с болгарским перцем."
+        }
+      }
     ]
   },
   {
     id: "grills", title: "Гриль-чизы", note: "", cards: [
+      {
+        name: "Томлёная индейка",
+        items: ["Хлеб", "Соус Азия", "Шпинат", "Сыр тертый", "Томлёная индейка"],
+        recipe: {amounts: ["160 г", "40 г", "10 г", "50 г", "80 г"]}
+      },
       {name: "Курица-бекон", items: ["Тартин", "Соус гриль-чиз", "Шпинат", "Сыр тертый", "Курица су-вид", "Бекон"]},
       {name: "Говядина", items: ["Тартин", "Соус гриль-чиз", "Шпинат", "Сыр тертый", "Говядина", "Халапеньо"]},
       {name: "Чоризо", items: ["Тартин", "Соус том ям", "Шпинат", "Сыр тертый", "Чоризо"]},
@@ -48,6 +61,14 @@ const menu = [
         {name: "Малина перетертая", items: [["Малина", "200 г"], ["Сахар", "50 г"], ["Соль", "3 г"]]}
       ]},
       {title: "Соусы", cards: [
+        {
+          name: "Соус Азия",
+          items: ["Подсолнечное масло", "Яйца", "Горчица", "Сок лайма", "Фобо гурмикс", "Соль", "Цедра лайма"]
+        },
+        {
+          name: "Соус из вяленых томатов",
+          items: ["Вяленые томаты", "Масло из-под вяленых томатов", "Вода", "Творожный сыр", "Соль"]
+        },
         {name: "Соус том ям", items: ["Яйцо", "Горчица", "Подсолнечное масло", "Концентрат «Том Ям»", "Соль"]},
         {name: "Соус горчичный", items: ["Творожный сыр", "Горчица", "Трюфельное масло"]},
         {name: "Соус гриль-чиз", items: ["Яйцо", "Горчица", "Подсолнечное масло", "Основа «барбекю»", "Соль"]},
@@ -96,7 +117,15 @@ const menu = [
     ]
   },
   {
-    id: "desserts", title: "Десерты", note: "", desserts: [
+    id: "desserts", title: "Десерты", note: "",
+    slicing: [
+      ["Веганский кекс", "9 кусков"],
+      ["Ирисковый торт", "10 кусков"],
+      ["Морковный кекс", "12 кусков"],
+      ["Чизкейк", "10 кусков"],
+      ["Торт с лесными ягодами", "10 кусков"]
+    ],
+    desserts: [
       {name: "Ирисковый торт", groups: [
         ["Бисквит", "Мука пшеничная в/с, кефир, сахар, масло растительное, меланж, разрыхлитель, сода, соль."],
         ["Крем «Ирисковый»", "Творожный сыр, карамель, сливки 33%, глюкозный сироп."],
@@ -135,6 +164,9 @@ const [teaSection] = menu.splice(teaIndex, 1);
 menu.push(teaSection);
 
 const nutrition = {
+  // Расчёт по весам ингредиентов, включая порцию каждого соуса.
+  // Тортилья — 49 г за штуку, тёртый сыр — моцарелла, индейка — готовая грудка.
+  "wraps:Печёный перец": {kcal: "260", weight: "152", p: "9,8", f: "11,3", c: "30,0", estimate: true},
   "wraps:Кура": {kcal: "510", weight: "235", p: "40", f: "20", c: "40"},
   "wraps:Бекон": {kcal: "697", weight: "135", p: "41", f: "43", c: "35"},
   "wraps:Грибы": {kcal: "406", weight: "215", p: "19", f: "17", c: "42"},
@@ -143,6 +175,10 @@ const nutrition = {
   "grills:Курица-бекон": {variants: [
     {label: "Целый", kcal: "1260", weight: "320", p: "64", f: "70", c: "94"},
     {label: "Половина", kcal: "630", weight: "160", p: "32", f: "35", c: "47"}
+  ]},
+  "grills:Томлёная индейка": {estimate: true, variants: [
+    {label: "Целый", kcal: "879", weight: "340", p: "54,6", f: "34,6", c: "86,6"},
+    {label: "Половина", kcal: "440", weight: "170", p: "27,3", f: "17,3", c: "43,3"}
   ]},
   "grills:Сыр": {variants: [
     {label: "Целый", kcal: "1031", weight: "270", p: "34", f: "56", c: "95"},
@@ -288,9 +324,10 @@ const recipeCard = (recipe, sectionId) => `
       ${recipe.caption ? `<p class="card__caption">${esc(recipe.caption)}</p>` : ""}
     </div>
   </article>`;
-const dessertCard = dessert => `
+const dessertCard = (dessert, slicing) => `
   <article class="card card--dessert" data-card-type="dessert" data-search="${esc([dessert.name, ...dessert.groups.flat()].join(" ").toLowerCase())}">
     <div class="card__body"><h3>${esc(dessert.name)}</h3>${nutritionBlock("desserts", dessert.name)}
+      ${slicing ? `<p class="card__caption">Нарезка: ${esc(slicing)}</p>` : ""}
       <div class="groups">${dessert.groups.map(([name, text]) => `<div class="group"><strong>${esc(name)}</strong><p>${esc(text)}</p></div>`).join("")}</div>
     </div>
   </article>`;
@@ -308,7 +345,14 @@ function renderSection(section) {
   } else if (section.subsections) {
     content = section.subsections.map(sub => `<div class="subsection"><h3>${esc(sub.title)}</h3><div class="grid ${((sub.cards || sub.recipes).length > 4) ? "grid--three" : ""}">${sub.cards ? sub.cards.map(x => listCard(x, section.id)).join("") : sub.recipes.map(x => recipeCard(x, section.id)).join("")}</div></div>`).join("");
   } else if (section.desserts) {
-    content = `<div class="grid">${section.desserts.map(dessertCard).join("")}</div>`;
+    const slicingByName = Object.fromEntries(section.slicing || []);
+    content = `<div class="grid">${section.desserts.map(dessert => dessertCard(dessert, slicingByName[dessert.name])).join("")}</div>`;
+    if (section.slicing) {
+      content += `<aside class="subsection" aria-labelledby="dessert-slicing">
+        <h3 id="dessert-slicing">Нарезка десертов</h3>
+        ${table(["Десерт", "На сколько кусков резать"], section.slicing)}
+      </aside>`;
+    }
   }
   return `<section class="section" id="${section.id}" data-section>
     <div class="section__head"><div><p class="eyebrow">Раздел</p><h2>${esc(section.title)}</h2></div><span class="section__count"></span></div>
@@ -316,7 +360,11 @@ function renderSection(section) {
   </section>`;
 }
 
-document.querySelector("#menu").innerHTML = menu.map(renderSection).join("");
+const orderedMenu = [...menu];
+const prepIndex = orderedMenu.findIndex(section => section.id === "prep");
+const dessertsIndex = orderedMenu.findIndex(section => section.id === "desserts");
+[orderedMenu[prepIndex], orderedMenu[dessertsIndex]] = [orderedMenu[dessertsIndex], orderedMenu[prepIndex]];
+document.querySelector("#menu").innerHTML = orderedMenu.map(renderSection).join("");
 
 const search = document.querySelector("#search");
 const empty = document.querySelector("#empty");
@@ -344,3 +392,31 @@ function filterMenu() {
   empty.hidden = visibleSections !== 0;
 }
 search.addEventListener("input", filterMenu);
+
+const themeToggle = document.querySelector("#theme");
+const systemTheme = matchMedia("(prefers-color-scheme: dark)");
+let themeChoice;
+function applyTheme() {
+  const theme = themeChoice ?? (systemTheme.matches ? "dark" : "light");
+  document.documentElement.dataset.theme = theme;
+  themeToggle.setAttribute("aria-pressed", String(theme === "dark"));
+  document.querySelector('meta[name="theme-color"]').content =
+    getComputedStyle(document.documentElement).getPropertyValue("--cream").trim();
+}
+try {
+  const savedTheme = localStorage.getItem("ol-menu-theme");
+  if (["light", "dark"].includes(savedTheme)) themeChoice = savedTheme;
+} catch {
+  // Local file previews can have storage disabled.
+}
+applyTheme();
+systemTheme.addEventListener("change", applyTheme);
+themeToggle.addEventListener("click", () => {
+  themeChoice = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  applyTheme();
+  try {
+    localStorage.setItem("ol-menu-theme", themeChoice);
+  } catch {
+    // Theme changes still work without storage.
+  }
+});
